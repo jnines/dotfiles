@@ -1,4 +1,5 @@
-local o = vim.opt
+local o = vim.o
+local opt = vim.opt
 
 o.tabstop = 2
 o.softtabstop = 2
@@ -50,7 +51,7 @@ o.statuscolumn = table.concat({
 o.laststatus = 3
 o.winborder = 'rounded'
 
-o.iskeyword:append('-')
+opt.iskeyword:append('-')
 o.spelllang = 'en_us'
 o.spell = true
 
@@ -78,8 +79,8 @@ if not has_native_clipboard then
 end
 
 o.cmdheight = 0
-o.messagesopt:append('timeout:5000')
-o.messagesopt:append('maxheight:50')
+opt.messagesopt:append('timeout:5000')
+opt.messagesopt:append('maxheight:50')
 require('vim._core.ui2').enable({
   enable = true,
   msg = {
