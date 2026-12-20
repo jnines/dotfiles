@@ -4,7 +4,7 @@ _status=$(wpctl status)
 _speakers=$(awk '
     /Sinks:/ { sink=1; next }
     /Sources:/ { sink=0 }
-    sink && /Ryzen/ {
+    sink && /Built-in/ {
       gsub(/\.|\*|/,"")
       print $2
       exit
@@ -23,7 +23,7 @@ _interface=$(awk '
 
 case "$1" in
 check)
-	wpctl inspect @DEFAULT_AUDIO_SINK@ | grep -q Ryzen
+	wpctl inspect @DEFAULT_AUDIO_SINK@ | grep -q "Built-in"
 	;;
 
 speakers)
